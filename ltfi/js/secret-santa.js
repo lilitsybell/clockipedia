@@ -31,15 +31,37 @@ let santaRegistrationComplete = false;
    Initialize Page
 ========================================== */
 
+
 document.addEventListener("DOMContentLoaded",()=>{
+
+    /* Registration Form */
+
+    const form =
+        document.getElementById("santa-form");
+
+    if(form){
+
+        form.addEventListener(
+
+            "submit",
+
+            submitSantaRegistration
+
+        );
+
+    }
+
 
     /* Countdown */
 
     updateSantaCountdown();
 
     setInterval(
+
         updateSantaCountdown,
+
         1000
+
     );
 
 
@@ -48,11 +70,15 @@ document.addEventListener("DOMContentLoaded",()=>{
     loadSantaStatus();
 
     setInterval(
+
         loadSantaStatus,
+
         60000
+
     );
 
 });
+
 
 
 /* ==========================================
