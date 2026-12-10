@@ -11,7 +11,7 @@ const SECRET_SANTA_CONFIG = {
     drawDate:
         "2027-01-01T00:00:00-05:00",
 shippingDeadline:
-    "2027-01-15T00:00:00-05:00",
+    "2027-01-22T00:00:00-05:00",
     timeZone:
         "America/New_York",
 
