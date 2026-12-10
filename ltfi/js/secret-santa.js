@@ -4,7 +4,8 @@
 ========================================== */
 
 const SECRET_SANTA_CONFIG = {
-
+apiURL:
+    "https://script.google.com/macros/s/AKfycbxRNRTBgafwXfEFrjt8k_E-6g9fnsOezObR4RBAs84h4TYm2YP0HmPkq5rf2s7UbToZJQ/exec",
     registrationDeadline:
         "2026-12-31T23:00:00-05:00",
 
@@ -23,7 +24,7 @@ shippingDeadline:
     ]
 
 };
-
+let santaServerRegistrationOpen = false;
 
 /* ==========================================
    Initialize Page
@@ -31,11 +32,23 @@ shippingDeadline:
 
 document.addEventListener("DOMContentLoaded",()=>{
 
+    /* Countdown */
+
     updateSantaCountdown();
 
     setInterval(
         updateSantaCountdown,
         1000
+    );
+
+
+    /* Participant Count */
+
+    loadSantaStatus();
+
+    setInterval(
+        loadSantaStatus,
+        60000
     );
 
 });
@@ -175,5 +188,83 @@ function updateSantaCountdown(){
 function formatSantaTime(value){
 
     return String(value).padStart(2,"0");
+
+}
+
+/* ==========================================
+   Load Secret Santa Status
+========================================== */
+
+async function loadSantaStatus(){
+
+    const participantCount =
+        document.getElementById(
+            "santa-participant-count"
+        );
+
+    try{
+
+        const response = await fetch(
+
+            SECRET_SANTA_CONFIG.apiURL +
+
+            "?action=status",
+
+            {
+                cache:"no-store"
+            }
+
+        );
+
+
+        if(!response.ok){
+
+            throw new Error(
+                "Unable to load Secret Santa status."
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if(!data.success){
+
+            throw new Error(
+                data.message ||
+                "Unable to load event status."
+            );
+
+        }
+
+
+        /* Update Participant Count */
+
+        participantCount.textContent =
+            data.participantCount;
+
+
+        /* Store Registration Status */
+
+        santaServerRegistrationOpen =
+            data.registrationOpen === true;
+
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Secret Santa status error:",
+            error
+        );
+
+        participantCount.textContent = "—";
+
+        santaServerRegistrationOpen = false;
+
+    }
 
 }
