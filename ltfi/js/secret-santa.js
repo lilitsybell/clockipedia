@@ -126,7 +126,7 @@ status.textContent =
 
         ? "REGISTRATION OPEN"
 
-        : "REGISTRATION UNAVAILABLE";
+        : "REGISTRATION CLOSED";
 
     }
 
@@ -297,7 +297,7 @@ if(!santaSubmitting && !santaRegistrationComplete){
 
             santaServerRegistrationOpen
                 ? ""
-                : "Registration is currently unavailable.",
+                : "Registration is currently closed.",
 
             ""
 
@@ -594,7 +594,7 @@ function updateSantaFormState(){
     else if(!registrationOpen){
 
         button.textContent =
-            "Registration Unavailable";
+            "Registration Closed";
 
     }
 
