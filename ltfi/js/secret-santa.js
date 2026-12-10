@@ -28,23 +28,32 @@ let santaSubmitting = false;
 let santaRegistrationComplete = false;
 let santaVerificationToken = null;
 let santaVerifying = false;
+let santaShippingToken = null;
+let santaShipping = false;
+let santaShippingPage = false;
+let santaVerificationPage = false;
 /* ==========================================
    Initialize Page
 ========================================== */
 
-
-
 document.addEventListener("DOMContentLoaded",()=>{
+
+    /* Check For Shipping Link */
+
+    santaShippingPage =
+        initializeSantaShipping();
+
 
     /* Check For Verification Link */
 
-    const isVerificationPage =
+    santaVerificationPage =
+        !santaShippingPage &&
         initializeSantaVerification();
 
 
     /* Initialize Registration Form */
 
-    if(!isVerificationPage){
+    if(!santaShippingPage && !santaVerificationPage){
 
         const form =
             document.getElementById(
@@ -92,7 +101,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     );
 
 });
-
 
 /* ==========================================
    Countdown
@@ -297,7 +305,12 @@ async function loadSantaStatus(){
             data.registrationOpen === true;
 updateSantaFormState();
 
-if(!santaSubmitting && !santaRegistrationComplete){
+if(
+    !santaSubmitting &&
+    !santaRegistrationComplete &&
+    !santaVerificationPage &&
+    !santaShippingPage
+){
 
     const message =
         document.getElementById(
@@ -1136,6 +1149,488 @@ function showSantaVerifiedSuccess(){
 
                 Remember to keep your assigned
                 recipient a secret!
+
+            </p>
+
+
+            <div class="santa-success-footer">
+
+                🎄 Happy Holidays! 🎄
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* ==========================================
+   Detect Shipping Confirmation Link
+========================================== */
+
+function initializeSantaShipping(){
+
+    const params = new URLSearchParams(
+
+        window.location.hash.substring(1)
+
+    );
+
+
+    if(!params.has("ship")){
+
+        return false;
+
+    }
+
+
+    santaShippingToken =
+        params.get("ship");
+
+
+    /* Remove Token From Address Bar */
+
+    const cleanURL =
+        new URL(window.location.href);
+
+
+    cleanURL.hash = "";
+
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        cleanURL.pathname +
+        cleanURL.search
+
+    );
+
+
+    /* Display Shipping Confirmation Screen */
+
+    showSantaShippingScreen();
+
+
+    return true;
+
+}
+
+/* ==========================================
+   Shipping Confirmation Screen
+========================================== */
+
+function showSantaShippingScreen(){
+
+    const container =
+        document.getElementById(
+            "santa-registration"
+        );
+
+
+    const panel =
+        container.closest(".santa-panel");
+
+
+    const heading =
+        panel.querySelector(
+            ".santa-panel-heading"
+        );
+
+
+    if(heading){
+
+        heading.hidden = true;
+
+    }
+
+
+    container.innerHTML = `
+
+        <div class="santa-success">
+
+            <div class="santa-success-icon">
+                📦
+            </div>
+
+            <p class="santa-section-label">
+                GIFT SHIPPING CONFIRMATION
+            </p>
+
+            <h2>
+                Have You Shipped Your Gift?
+            </h2>
+
+            <p>
+                Let us know when your Secret Santa
+                gift is officially on its way!
+            </p>
+
+
+            <form id="santa-shipping-form">
+
+                <div class="santa-shipping-field">
+
+                    <label for="santa-shipping-carrier">
+                        Shipping Carrier
+                        <span>(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="santa-shipping-carrier"
+                        name="carrier"
+                        placeholder="USPS, UPS, FedEx, etc."
+                        maxlength="100"
+                    >
+
+                </div>
+
+
+                <div class="santa-shipping-field">
+
+                    <label for="santa-tracking-number">
+                        Tracking Number
+                        <span>(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="santa-tracking-number"
+                        name="trackingNumber"
+                        placeholder="Enter your tracking number"
+                        maxlength="200"
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="santa-submit"
+                    id="santa-shipping-button"
+                >
+                    🎁 My Gift Has Shipped!
+                </button>
+
+
+                <div
+                    id="santa-form-message"
+                    class="santa-form-message"
+                    role="status"
+                ></div>
+
+            </form>
+
+
+            <p class="santa-muted">
+                Your shipping confirmation is private.
+                Your identity will remain a secret.
+            </p>
+
+
+            <div class="santa-success-footer">
+                🎄 Happy Holidays! 🎄
+            </div>
+
+        </div>
+
+    `;
+
+
+    const form =
+        document.getElementById(
+            "santa-shipping-form"
+        );
+
+
+    form.addEventListener(
+
+        "submit",
+
+        submitSantaShipping
+
+    );
+
+
+    /* Validate Shipping Token */
+
+    if(
+        !santaShippingToken ||
+        !/^[a-f0-9-]{72}$/i.test(
+            santaShippingToken
+        )
+    ){
+
+        document.getElementById(
+            "santa-shipping-button"
+        ).disabled = true;
+
+
+        showSantaMessage(
+
+            "This shipping confirmation link is invalid. Please check your original email.",
+
+            "error"
+
+        );
+
+    }
+
+}
+
+/* ==========================================
+   Submit Shipping Confirmation
+========================================== */
+
+async function submitSantaShipping(event){
+
+    event.preventDefault();
+
+
+    if(
+        santaShipping ||
+        !santaShippingToken ||
+        !/^[a-f0-9-]{72}$/i.test(
+            santaShippingToken
+        )
+    ){
+
+        return;
+
+    }
+
+
+    const form =
+        document.getElementById(
+            "santa-shipping-form"
+        );
+
+
+    const button =
+        document.getElementById(
+            "santa-shipping-button"
+        );
+
+
+    const formData =
+        new FormData(form);
+
+
+    const data = {
+
+        action:"ship",
+
+        token:santaShippingToken,
+
+        carrier:
+            String(
+                formData.get("carrier") || ""
+            ).trim(),
+
+        trackingNumber:
+            String(
+                formData.get("trackingNumber") || ""
+            ).trim()
+
+    };
+
+
+    /* Begin Submission */
+
+    santaShipping = true;
+
+    button.disabled = true;
+
+    button.textContent =
+        "Confirming Shipping...";
+
+
+    showSantaMessage(
+
+        "Saving your shipping confirmation...",
+
+        "loading"
+
+    );
+
+
+    try{
+
+        const result =
+            await santaAPIRequest(data);
+
+
+        if(!result.success){
+
+            showSantaMessage(
+
+                result.message ||
+                "Unable to confirm shipping.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+
+        /* Shipping Confirmed */
+
+        santaShippingToken = null;
+
+
+        showSantaShippingSuccess(
+
+            result.alreadyShipped === true
+
+        );
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Secret Santa shipping error:",
+            error
+        );
+
+
+        showSantaMessage(
+
+            "We couldn't confirm your shipping status. Please try again.",
+
+            "error"
+
+        );
+
+    }
+
+    finally{
+
+        santaShipping = false;
+
+
+        if(document.contains(button)){
+
+            button.disabled = false;
+
+            button.textContent =
+                "🎁 My Gift Has Shipped!";
+
+        }
+
+    }
+
+}
+
+/* ==========================================
+   Shipping Confirmation Success
+========================================== */
+
+function showSantaShippingSuccess(alreadyShipped){
+
+    const container =
+        document.getElementById(
+            "santa-registration"
+        );
+
+
+    container.innerHTML = `
+
+        <div class="santa-success">
+
+            <div class="
+                santa-success-icon
+                santa-verified-icon
+            ">
+                ✓
+            </div>
+
+
+            <p class="santa-section-label">
+                SHIPPING CONFIRMED
+            </p>
+
+
+            <h2>
+
+                ${alreadyShipped
+
+                    ? "You're Already All Set!"
+
+                    : "Your Gift Is On Its Way!"
+
+                }
+
+            </h2>
+
+
+            <p>
+
+                ${alreadyShipped
+
+                    ? "Your gift has already been marked as shipped. There's nothing else you need to do."
+
+                    : "Your Secret Santa gift has officially been marked as shipped!"
+
+                }
+
+            </p>
+
+
+            <div class="santa-success-steps">
+
+                <h3>What's Next?</h3>
+
+
+                <div class="santa-step">
+
+                    <span>✓</span>
+
+                    <p>
+                        Your shipping confirmation
+                        has been recorded.
+                    </p>
+
+                </div>
+
+
+                <div class="santa-step">
+
+                    <span>✓</span>
+
+                    <p>
+                        You won't receive any more
+                        automatic shipping reminders.
+                    </p>
+
+                </div>
+
+
+                <div class="santa-step">
+
+                    <span>🎁</span>
+
+                    <p>
+                        Wait for your own Secret Santa
+                        surprise to arrive!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="santa-muted">
+
+                Thank you for participating in the
+                LTFI Secret Santa gift exchange!
 
             </p>
 
