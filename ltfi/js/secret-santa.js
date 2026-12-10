@@ -34,22 +34,35 @@ let santaVerifying = false;
 ========================================== */
 
 
+
 document.addEventListener("DOMContentLoaded",()=>{
 
-    /* Registration Form */
+    /* Check For Verification Link */
 
-    const form =
-        document.getElementById("santa-form");
+    const isVerificationPage =
+        initializeSantaVerification();
 
-    if(form){
 
-        form.addEventListener(
+    /* Initialize Registration Form */
 
-            "submit",
+    if(!isVerificationPage){
 
-            submitSantaRegistration
+        const form =
+            document.getElementById(
+                "santa-form"
+            );
 
-        );
+        if(form){
+
+            form.addEventListener(
+
+                "submit",
+
+                submitSantaRegistration
+
+            );
+
+        }
 
     }
 
@@ -80,7 +93,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     );
 
 });
-
 
 
 /* ==========================================
