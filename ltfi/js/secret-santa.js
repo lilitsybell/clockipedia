@@ -24,11 +24,11 @@ shippingDeadline:
     ]
 
 };
-let santaServerRegistrationOpen = false;
-let santaSubmitting = false;
-let santaRegistrationComplete = false;
+let santaServerRegistrationOpen = true;
+let santaSubmitting = true;
+let santaRegistrationComplete = true;
 let santaVerificationToken = null;
-let santaVerifying = false;
+let santaVerifying = true;
 /* ==========================================
    Initialize Page
 ========================================== */
