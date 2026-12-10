@@ -3,8 +3,7 @@
    Secret Santa Configuration
 ========================================== */
 const SECRET_SANTA_CONFIG = {
-apiURL:
-    "https://script.google.com/macros/s/AKfycbxRNRTBgafwXfEFrjt8k_E-6g9fnsOezObR4RBAs84h4TYm2YP0HmPkq5rf2s7UbToZJQ/exec",
+apiURL:"https://script.google.com/macros/s/AKfycbyG58D0WZVj7F7_l0tSEShRlOHXcBaAaDVI1uIHF9cmgYncIa12uidBcF6XX1HBq2QzGg/exec",
     registrationDeadline:
         "2026-12-31T23:00:00-05:00",
 
