@@ -24,10 +24,10 @@ shippingDeadline:
 
 };
 let santaServerRegistrationOpen = true;
-let santaSubmitting = true;
-let santaRegistrationComplete = true;
+let santaSubmitting = false;
+let santaRegistrationComplete = false;
 let santaVerificationToken = null;
-let santaVerifying = true;
+let santaVerifying = false;
 /* ==========================================
    Initialize Page
 ========================================== */
