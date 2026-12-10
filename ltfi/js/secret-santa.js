@@ -27,6 +27,8 @@ shippingDeadline:
 let santaServerRegistrationOpen = false;
 let santaSubmitting = false;
 let santaRegistrationComplete = false;
+let santaVerificationToken = null;
+let santaVerifying = false;
 /* ==========================================
    Initialize Page
 ========================================== */
@@ -731,5 +733,410 @@ function showSantaRegistrationSuccess(emailSent){
         block:"start"
 
     });
+
+}
+
+/* ==========================================
+   Detect Verification Link
+========================================== */
+
+function initializeSantaVerification(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    if(!params.has("verify")){
+
+        return false;
+
+    }
+
+
+    santaVerificationToken =
+        params.get("verify");
+
+
+    /* Remove Token From Address Bar */
+
+    const cleanURL =
+        new URL(window.location.href);
+
+    cleanURL.searchParams.delete("verify");
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        cleanURL.pathname +
+        cleanURL.search +
+        cleanURL.hash
+
+    );
+
+
+    /* Display Verification Screen */
+
+    showSantaVerificationScreen();
+
+
+    return true;
+
+}
+
+/* ==========================================
+   Verification Screen
+========================================== */
+
+function showSantaVerificationScreen(){
+
+    const container =
+        document.getElementById(
+            "santa-registration"
+        );
+
+    const panel =
+        container.closest(".santa-panel");
+
+    const heading =
+        panel.querySelector(
+            ".santa-panel-heading"
+        );
+
+
+    if(heading){
+
+        heading.hidden = true;
+
+    }
+
+
+    container.innerHTML = `
+
+        <div class="santa-success">
+
+            <div class="santa-success-icon">
+                ✉️
+            </div>
+
+            <p class="santa-section-label">
+                EMAIL VERIFICATION
+            </p>
+
+            <h2>
+                Ready to Lock In?
+            </h2>
+
+            <p>
+                Confirm your email address to
+                officially join the LTFI Secret
+                Santa exchange.
+            </p>
+
+            <button
+                type="button"
+                class="santa-submit"
+                id="santa-verify-button"
+            >
+                Verify My Registration
+            </button>
+
+            <div
+                id="santa-form-message"
+                class="santa-form-message"
+                role="status"
+            ></div>
+
+            <p class="santa-muted">
+                You're just one click away!
+            </p>
+
+        </div>
+
+    `;
+
+
+    const button =
+        document.getElementById(
+            "santa-verify-button"
+        );
+
+
+    button.addEventListener(
+
+        "click",
+
+        submitSantaVerification
+
+    );
+
+
+    /* Validate Token Format */
+
+    if(
+        !santaVerificationToken ||
+        !/^[a-f0-9-]{72}$/i.test(
+            santaVerificationToken
+        )
+    ){
+
+        button.disabled = true;
+
+        showSantaMessage(
+
+            "This verification link is invalid. Please check your original email.",
+
+            "error"
+
+        );
+
+    }
+
+}
+
+/* ==========================================
+   Submit Email Verification
+========================================== */
+
+async function submitSantaVerification(){
+
+    if(
+        santaVerifying ||
+        !santaVerificationToken
+    ){
+
+        return;
+
+    }
+
+
+    const button =
+        document.getElementById(
+            "santa-verify-button"
+        );
+
+
+    santaVerifying = true;
+
+    button.disabled = true;
+
+    button.textContent =
+        "Verifying Registration...";
+
+
+    showSantaMessage(
+
+        "Confirming your registration...",
+
+        "loading"
+
+    );
+
+
+    try{
+
+        const result =
+            await santaAPIRequest({
+
+                action:"verify",
+
+                token:santaVerificationToken
+
+            });
+
+
+        if(!result.success){
+
+            showSantaMessage(
+
+                result.message ||
+                "Unable to verify registration.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+
+        /* Verification Successful */
+
+        santaVerificationToken = null;
+
+        santaRegistrationComplete = true;
+
+
+        showSantaVerifiedSuccess();
+
+
+        /* Refresh Participant Count */
+
+        loadSantaStatus();
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Secret Santa verification error:",
+            error
+        );
+
+
+        showSantaMessage(
+
+            "We couldn't confirm your verification. Please try again or contact the organizer if the link has already been used.",
+
+            "error"
+
+        );
+
+    }
+
+    finally{
+
+        santaVerifying = false;
+
+
+        if(document.contains(button)){
+
+            button.disabled = false;
+
+            button.textContent =
+                "Verify My Registration";
+
+        }
+
+    }
+
+}
+
+/* ==========================================
+   Verified Registration Success
+========================================== */
+
+function showSantaVerifiedSuccess(){
+
+    const container =
+        document.getElementById(
+            "santa-registration"
+        );
+
+
+    container.innerHTML = `
+
+        <div class="santa-success">
+
+            <div class="
+                santa-success-icon
+                santa-verified-icon
+            ">
+                ✓
+            </div>
+
+            <p class="santa-section-label">
+                REGISTRATION CONFIRMED
+            </p>
+
+            <h2>
+                You're Locked In!
+            </h2>
+
+            <p>
+                You're officially participating
+                in the LTFI Secret Santa exchange!
+            </p>
+
+
+            <div class="santa-date-card">
+
+                <p>
+                    SECRET SANTA DRAW
+                </p>
+
+                <strong>
+                    JAN 1
+                </strong>
+
+                <span>
+                    2027 · Midnight EST
+                </span>
+
+            </div>
+
+
+            <div class="santa-success-steps">
+
+                <h3>What's Next?</h3>
+
+                <div class="santa-step">
+
+                    <span>1</span>
+
+                    <p>
+                        Wait for the January 1st draw.
+                    </p>
+
+                </div>
+
+                <div class="santa-step">
+
+                    <span>2</span>
+
+                    <p>
+                        Check your email for your
+                        Secret Santa assignment.
+                    </p>
+
+                </div>
+
+                <div class="santa-step">
+
+                    <span>3</span>
+
+                    <p>
+                        Find the perfect gift for
+                        your assigned recipient.
+                    </p>
+
+                </div>
+
+                <div class="santa-step">
+
+                    <span>4</span>
+
+                    <p>
+                        Mail your gift before
+                        January 22 at 12 AM EST.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="santa-muted">
+
+                Remember to keep your assigned
+                recipient a secret!
+
+            </p>
+
+
+            <div class="santa-success-footer">
+
+                🎄 Happy Holidays! 🎄
+
+            </div>
+
+        </div>
+
+    `;
 
 }
