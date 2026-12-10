@@ -2,7 +2,6 @@
 /* ==========================================
    Secret Santa Configuration
 ========================================== */
-
 const SECRET_SANTA_CONFIG = {
 apiURL:
     "https://script.google.com/macros/s/AKfycbxRNRTBgafwXfEFrjt8k_E-6g9fnsOezObR4RBAs84h4TYm2YP0HmPkq5rf2s7UbToZJQ/exec",
