@@ -1,0 +1,738 @@
+/* ==========================================
+   Goose Chase Variables
+========================================== */
+
+.goose-page{
+    --goose-cream:#fff4dc;
+    --goose-parchment:#f5e6c9;
+    --goose-border:#cbb697;
+    --goose-gold:#f5cc42;
+    --goose-purple:#62436f;
+
+    width:min(1200px, calc(100% - 60px));
+    margin:20px auto 60px;
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+
+/* ==========================================
+   Hero Banner
+========================================== */
+
+.goose-hero{
+    position:relative;
+    min-height:320px;
+    padding:40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #59446e,
+            var(--dark-text) 75%
+        );
+
+    border-radius:20px;
+    overflow:hidden;
+    text-align:center;
+}
+
+.goose-hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.goose-hero .goose-eyebrow{
+    color:var(--goose-cream);
+    margin-bottom:12px;
+}
+
+.goose-eyebrow{
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+}
+
+.goose-hero h1{
+    color:white;
+    font-size:clamp(48px, 7vw, 100px);
+    font-weight:900;
+    line-height:.95;
+    letter-spacing:-.045em;
+    text-transform:uppercase;
+
+    text-shadow:
+        4px 5px 0 #171020;
+}
+
+.goose-hero h1 span{
+    display:block;
+    color:var(--goose-gold);
+}
+
+.goose-hero-subtitle{
+    display:inline-block;
+    margin-top:22px;
+    padding:8px 24px;
+
+    background:var(--goose-cream);
+    color:var(--dark-text);
+
+    border-radius:8px;
+
+    font-size:clamp(13px, 1.5vw, 20px);
+    font-weight:900;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+}
+
+.goose-hero-art{
+    position:absolute;
+    right:4%;
+    bottom:0;
+
+    font-size:clamp(90px, 16vw, 220px);
+    line-height:1;
+
+    transform:rotate(-12deg);
+}
+
+
+/* ==========================================
+   Summary Cards
+========================================== */
+
+.goose-summary-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap:16px;
+}
+
+.goose-summary-card{
+    min-height:240px;
+    padding:22px 18px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    background:var(--goose-cream);
+    border:2px solid var(--goose-border);
+    border-radius:18px;
+
+    text-align:center;
+}
+
+.goose-summary-card h2{
+    font-size:clamp(16px, 1.8vw, 24px);
+    font-weight:900;
+    line-height:1.15;
+    text-transform:uppercase;
+}
+
+.goose-card-icon{
+    font-size:48px;
+    line-height:1.1;
+}
+
+
+/* ==========================================
+   Current Leader
+========================================== */
+
+.goose-leader-name{
+    width:100%;
+    padding:10px 12px;
+
+    background:var(--goose-purple);
+    color:white;
+
+    border-radius:8px;
+
+    font-size:clamp(20px, 2.5vw, 32px);
+    font-weight:900;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+}
+
+.goose-leader-count{
+    font-size:15px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+
+/* ==========================================
+   Remaining Geese
+========================================== */
+
+.goose-remaining-card{
+    background:var(--dark-visual);
+    border-color:var(--dark-visual);
+    color:white;
+}
+
+.goose-remaining-number{
+    color:var(--goose-gold);
+
+    font-size:clamp(72px, 8vw, 110px);
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-.05em;
+}
+
+.goose-remaining-total{
+    font-size:20px;
+    font-weight:900;
+}
+
+
+/* ==========================================
+   Prize Card
+========================================== */
+
+.goose-prize-content{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+}
+
+.goose-prize-art{
+    width:100%;
+    min-height:100px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:76px;
+}
+
+.goose-prize-description{
+    max-width:240px;
+
+    font-size:17px;
+    font-weight:900;
+    line-height:1.3;
+    text-transform:uppercase;
+}
+
+
+/* ==========================================
+   How It Works
+========================================== */
+
+.goose-instructions{
+    padding:28px 24px;
+
+    background:var(--goose-parchment);
+    border:2px solid var(--goose-border);
+    border-radius:18px;
+}
+
+.goose-section-title{
+    width:fit-content;
+    margin:0 auto 26px;
+    padding:10px 32px;
+
+    background:var(--goose-purple);
+    color:white;
+
+    border-radius:8px;
+
+    font-size:clamp(24px, 3vw, 36px);
+    font-weight:900;
+    line-height:1.2;
+    text-align:center;
+    text-transform:uppercase;
+}
+
+.goose-instructions-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap:24px;
+}
+
+
+/* ==========================================
+   Instruction Cards
+========================================== */
+
+.goose-step{
+    position:relative;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    text-align:center;
+}
+
+.goose-step-art{
+    width:100%;
+    aspect-ratio:4 / 3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:clamp(40px, 6vw, 86px);
+}
+
+.goose-step-number{
+    position:relative;
+    z-index:2;
+
+    width:48px;
+    height:48px;
+    margin-bottom:-20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--goose-purple);
+    color:white;
+
+    border:3px solid var(--goose-cream);
+    border-radius:50%;
+
+    font-size:24px;
+    font-weight:900;
+}
+
+.goose-step-description{
+    width:100%;
+    flex:1;
+    padding:34px 18px 22px;
+
+    background:var(--goose-cream);
+    border:1px solid var(--goose-border);
+    border-radius:14px;
+}
+
+.goose-step-description h3{
+    margin-bottom:8px;
+
+    font-size:20px;
+    font-weight:900;
+    line-height:1.2;
+}
+
+.goose-step-description p{
+    font-size:15px;
+    font-weight:600;
+    line-height:1.5;
+}
+
+
+/* ==========================================
+   Instruction Arrows
+========================================== */
+
+.goose-step:not(:last-child)::after{
+    content:"➜";
+
+    position:absolute;
+    top:25%;
+    right:-26px;
+
+    color:var(--goose-purple);
+
+    font-size:30px;
+    font-weight:900;
+}
+
+
+/* ==========================================
+   Leaderboard
+========================================== */
+
+.goose-leaderboard{
+    padding:30px;
+
+    background:white;
+    border-radius:18px;
+}
+
+.goose-leaderboard-heading{
+    margin-bottom:24px;
+}
+
+.goose-leaderboard-heading .goose-eyebrow{
+    margin-bottom:6px;
+    color:var(--goose-purple);
+}
+
+.goose-leaderboard-heading h2{
+    font-size:34px;
+    font-weight:900;
+    line-height:1.15;
+    letter-spacing:-.025em;
+}
+
+.goose-leaderboard-heading p{
+    margin-top:8px;
+
+    color:var(--muted);
+    font-size:15px;
+}
+
+
+/* ==========================================
+   Hunt Progress
+========================================== */
+
+.goose-progress{
+    margin-bottom:26px;
+    padding:18px 20px;
+
+    background:var(--background);
+    border-radius:12px;
+}
+
+.goose-progress-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+
+    margin-bottom:12px;
+
+    font-size:13px;
+    font-weight:800;
+}
+
+.goose-progress-track{
+    height:14px;
+
+    background:#dedbe4;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.goose-progress-fill{
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--gold),
+        var(--goose-gold)
+    );
+
+    border-radius:20px;
+    transition:width .4s ease;
+}
+
+
+/* ==========================================
+   Leaderboard Rows
+========================================== */
+
+.goose-leaderboard-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.goose-ranking-row{
+    display:grid;
+    grid-template-columns:
+        48px minmax(0, 1fr) auto;
+    align-items:center;
+    gap:16px;
+
+    padding:14px 18px;
+
+    background:var(--background);
+    border-radius:12px;
+}
+
+.goose-ranking-row.first-place{
+    background:var(--goose-cream);
+    border:1px solid var(--goose-border);
+}
+
+.goose-ranking-position{
+    font-size:24px;
+    font-weight:900;
+    text-align:center;
+}
+
+.goose-ranking-name{
+    font-size:17px;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+
+.goose-ranking-count{
+    font-size:16px;
+    font-weight:900;
+}
+
+
+/* ==========================================
+   Empty Leaderboard
+========================================== */
+
+.goose-empty-state{
+    padding:30px 20px 40px;
+    text-align:center;
+}
+
+.goose-empty-icon{
+    margin-bottom:12px;
+
+    font-size:64px;
+    line-height:1.2;
+}
+
+.goose-empty-state h3{
+    margin-bottom:5px;
+    font-size:22px;
+    font-weight:900;
+}
+
+.goose-empty-state p{
+    color:var(--muted);
+    font-size:15px;
+}
+
+.goose-update-status{
+    padding-top:16px;
+    border-top:1px solid var(--border);
+
+    color:var(--muted);
+    font-size:12px;
+    text-align:center;
+}
+
+
+/* ==========================================
+   Bottom Banner
+========================================== */
+
+.goose-bottom-banner{
+    min-height:150px;
+    padding:24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+
+    background:var(--dark-visual);
+    color:white;
+
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.goose-bottom-art{
+    font-size:clamp(40px, 7vw, 90px);
+    line-height:1;
+}
+
+.goose-bottom-text{
+    font-size:clamp(18px, 2.5vw, 28px);
+    font-weight:900;
+    line-height:1.3;
+    text-align:center;
+    text-transform:uppercase;
+}
+
+.goose-bottom-text strong{
+    color:var(--goose-gold);
+}
+
+.goose-bottom-text span{
+    display:block;
+    color:var(--goose-gold);
+}
+
+
+/* ==========================================
+   Future Artwork
+========================================== */
+
+.goose-step-art img,
+.goose-prize-art img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.goose-hero-art img{
+    width:100%;
+    height:auto;
+}
+
+.goose-bottom-art img{
+    width:100%;
+    height:auto;
+}
+
+
+/* ==========================================
+   Tablet Layout
+========================================== */
+
+@media(max-width:1100px){
+
+    .goose-summary-grid{
+        gap:12px;
+    }
+
+    .goose-summary-card{
+        padding:20px 12px;
+    }
+
+    .goose-instructions-grid{
+        gap:16px;
+    }
+
+    .goose-step-description{
+        padding:34px 12px 20px;
+    }
+
+    .goose-step:not(:last-child)::after{
+        right:-20px;
+        font-size:24px;
+    }
+
+}
+
+
+/* ==========================================
+   Mobile Layout
+========================================== */
+
+@media(max-width:700px){
+
+    .goose-page{
+        width:calc(100% - 40px);
+        margin:16px auto 40px;
+        gap:14px;
+    }
+
+    .goose-hero{
+        min-height:250px;
+        padding:30px 20px;
+    }
+
+    .goose-hero-art{
+        right:0;
+        bottom:-8px;
+        opacity:.35;
+    }
+
+    .goose-summary-grid{
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap:10px;
+    }
+
+    .goose-summary-card{
+        min-height:200px;
+        padding:16px 12px;
+    }
+
+    .goose-prize-card{
+        grid-column:1 / -1;
+        min-height:160px;
+    }
+
+    .goose-prize-content{
+        flex-direction:row;
+    }
+
+    .goose-prize-art{
+        width:110px;
+        flex-shrink:0;
+    }
+
+    .goose-prize-description{
+        text-align:left;
+    }
+
+    .goose-instructions{
+        padding:22px 16px;
+    }
+
+    .goose-instructions-grid{
+        grid-template-columns:1fr;
+        gap:22px;
+    }
+
+    .goose-step-art{
+        max-width:240px;
+        aspect-ratio:4 / 2.5;
+        font-size:76px;
+    }
+
+    .goose-step:not(:last-child)::after{
+        display:none;
+    }
+
+    .goose-leaderboard{
+        padding:22px 18px;
+    }
+
+    .goose-leaderboard-heading h2{
+        font-size:28px;
+    }
+
+    .goose-ranking-row{
+        grid-template-columns:
+            32px minmax(0, 1fr) auto;
+        padding:12px;
+        gap:10px;
+    }
+
+    .goose-bottom-banner{
+        min-height:120px;
+        padding:18px 12px;
+        gap:8px;
+    }
+
+}
+
+@media(max-width:400px){
+
+    .goose-page{
+        width:calc(100% - 24px);
+    }
+
+    .goose-summary-card h2{
+        font-size:15px;
+    }
+
+    .goose-leader-name{
+        font-size:20px;
+    }
+
+    .goose-leader-count{
+        font-size:12px;
+    }
+
+    .goose-section-title{
+        padding:10px 18px;
+    }
+
+}
