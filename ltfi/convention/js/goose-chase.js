@@ -6,15 +6,8 @@ const GOOSE_API =
     "https://script.google.com/macros/s/AKfycbz7Ysl61jpkw-_zHUrJtKEqksZnaVjptqOzqjFkBeVoPd7jXe4fdDJbWSm3992NY3mrew/exec";
 
 const GOOSE_REFRESH_INTERVAL = 30000;
-const GOOSE_PLAYER_AVATARS = {
-
-    "bell": "/ltfi/convention/images/avatars/bell.png",
-
-    "corey": "/ltfi/convention/images/avatars/corey.png",
-
-    "amon": "/ltfi/convention/images/avatars/amon.png"
-
-};
+const GOOSE_AVATAR_FOLDER =
+    "/ltfi/images/avatars/";
 let gooseLoading = false;
 
 
@@ -196,26 +189,17 @@ function updateGooseLeaderAvatars(leaders) {
 
     leaders.forEach(player => {
 
-        const playerKey =
-            player.name.trim().toLowerCase();
+const playerKey =
+    player.name
+        .trim()
+        .toLowerCase()
+        .replace(/\./g, "")
+        .replace(/\s+/g, "-");
 
-        const imagePath =
-            GOOSE_PLAYER_AVATARS[playerKey];
-
-
-        /* Missing Profile Picture */
-
-        if (!imagePath) {
-
-            container.appendChild(
-                createGooseAvatarPlaceholder(
-                    player.name
-                )
-            );
-
-            return;
-
-        }
+const imagePath =
+    GOOSE_AVATAR_FOLDER +
+    encodeURIComponent(playerKey) +
+    ".png";
 
 
         /* Profile Picture */
