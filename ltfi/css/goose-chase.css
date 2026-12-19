@@ -736,3 +736,30 @@
     }
 
 }
+/* ==========================================
+   Detective Goose Illustration
+========================================== */
+
+.goose-hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.goose-hero-art img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+}
+
+@media (max-width: 768px) {
+    .goose-hero-art img {
+        max-width: 220px;
+    }
+}
