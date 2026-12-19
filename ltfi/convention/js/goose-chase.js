@@ -190,11 +190,7 @@ function updateGooseLeaderAvatars(leaders) {
     leaders.forEach(player => {
 
 const playerKey =
-    player.name
-        .trim()
-        .toLowerCase()
-        .replace(/\./g, "")
-        .replace(/\s+/g, "-");
+    player.name.trim();
 
 const imagePath =
     GOOSE_AVATAR_FOLDER +
