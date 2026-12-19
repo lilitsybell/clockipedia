@@ -7,7 +7,7 @@ const GOOSE_API =
 
 const GOOSE_REFRESH_INTERVAL = 30000;
 const GOOSE_AVATAR_FOLDER =
-    "/ltfi/images/avatars/";
+    "/ltfi/avatars/";
 let gooseLoading = false;
 
 
