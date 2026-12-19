@@ -339,10 +339,13 @@
 }
 
 .goose-prize-photo img {
+
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    border-radius: 8px;
+
 }
 
 .goose-prize-placeholder {
