@@ -1,4 +1,5 @@
 [
+    "data/scripts/laissez-un-faire.json",
     "data/scripts/the-kings-court.json",
     "data/scripts/contempt.json",
     "data/scripts/hermit-buffet.json",
@@ -97,6 +98,5 @@
     "data/scripts/switchcraft.json",
     "data/scripts/hide-and-seek.json",
     "data/scripts/my-kind-of-trouble.json",
-    "data/scripts/trouble-brewing-on-expert-mode.json",
-    "data/scripts/trust.json"
+    "data/scripts/trouble-brewing-on-expert-mode.json"
 ]
