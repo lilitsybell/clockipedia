@@ -1,4 +1,5 @@
 [
+    "data/scripts/hide-and-seek.json",
     "data/scripts/my-kind-of-trouble.json",
     "data/scripts/trouble-brewing-on-expert-mode.json",
     "data/scripts/trust.json",
@@ -97,6 +98,5 @@
     "data/scripts/erratanomicon.json",
     "data/scripts/late-night-drive-by.json",
     "data/scripts/damsel-of-distress.json",
-    "data/scripts/catfishing.json",
-    "data/scripts/switchcraft.json"
+    "data/scripts/catfishing.json"
 ]
