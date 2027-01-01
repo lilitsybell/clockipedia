@@ -1,4 +1,5 @@
 [
+    "data/scripts/damsel-of-distress.json",
     "data/scripts/catfishing.json",
     "data/scripts/switchcraft.json",
     "data/scripts/hide-and-seek.json",
@@ -97,6 +98,5 @@
     "data/scripts/trouble-butlering.json",
     "data/scripts/sects-dungeon.json",
     "data/scripts/i-claim-slayer-and-shoot-myself.json",
-    "data/scripts/erratanomicon.json",
-    "data/scripts/late-night-drive-by.json"
+    "data/scripts/erratanomicon.json"
 ]
